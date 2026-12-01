@@ -5,12 +5,12 @@
 ![Coverage](https://img.shields.io/badge/coverage-100%25-brightgreen)
 ![License](https://img.shields.io/badge/license-MIT-blue)
 
-A production-grade companion to Go's standard `time` package. Built out of frustration with Go's reference-time formatting, missing duration constants, and the absence of any humanization layer — `time2` fills those gaps without replacing anything. Every `time.Time` method is still available; `time2` only adds.
+A production-grade companion to Go's standard `time` package. Built out of frustration with Go's reference-time formatting, missing duration constants, and the absence of any humanization layer, `time2` fills those gaps without replacing anything. Every `time.Time` method is still available; `time2` only adds.
 
 ```go
 t := time2.Now()
 
-t.Format("YYYY-MM-DD")           // "2026-06-30"  — not "2006-01-02"
+t.Format("YYYY-MM-DD")           // "2026-06-30", not "2006-01-02"
 t.Humanize()                     // "3 hours ago"
 t.AddBusinessDays(5)             // skips Saturday and Sunday
 t.StartOfWeek()                  // Monday 00:00:00
@@ -31,9 +31,9 @@ t.Format("2006-01-02 15:04:05")
 t.Format("YYYY-MM-DD HH:mm:ss")
 ```
 
-The reference-time approach (`Mon Jan 2 15:04:05 MST 2006`) is clever in theory — each field maps to a unique value — but it is a source of constant bugs in practice. Developers copy-paste layouts from Stack Overflow, misremember whether month is `01` or `1`, and spend time reading documentation that should be unnecessary.
+The reference-time approach (`Mon Jan 2 15:04:05 MST 2006`) is clever in theory, each field maps to a unique value, but it is a source of constant bugs in practice. Developers copy-paste layouts from Stack Overflow, misremember whether month is `01` or `1`, and spend time reading documentation that should be unnecessary.
 
-Beyond formatting, the standard library has no concept of a business day, no humanized duration output, no multi-layout parser, and no convenience constants for `Day`, `Week`, or `Month`. These are not exotic requirements — they appear in virtually every production application that does anything with time.
+Beyond formatting, the standard library has no concept of a business day, no humanized duration output, no multi-layout parser, and no convenience constants for `Day`, `Week`, or `Month`. These are not exotic requirements, they appear in virtually every production application that does anything with time.
 
 `time2` is an honest attempt to fix that with zero dependencies and 100% test coverage.
 
@@ -62,7 +62,7 @@ time2.Parse("June 30, 2026")                        // automatic layout detectio
 time2.MustParse("2026-06-30")                       // panics on failure
 ```
 
-All constructors return `time2.T`, which embeds `time.Time` — every standard library method works without any conversion.
+All constructors return `time2.T`, which embeds `time.Time`, every standard library method works without any conversion.
 
 ---
 
@@ -141,7 +141,7 @@ t.IsBusinessDay() // alias for IsWeekday()
 ```go
 t.AddDays(n)    // add n calendar days (negative to subtract)
 t.AddWeeks(n)   // add n weeks
-t.AddMonths(n)  // add n months (uses time.AddDate — handles month-end correctly)
+t.AddMonths(n)  // add n months (uses time.AddDate, handles month-end correctly)
 t.AddYears(n)   // add n years
 ```
 
@@ -229,7 +229,7 @@ t.OffsetHours()                    // UTC offset as integer, e.g. +2 or -5
 ## Design decisions
 
 **`T` embeds `time.Time` rather than wrapping it.**
-This means `time2.T` satisfies any interface that accepts `time.Time` methods and requires no conversion when passing values to standard library functions. The tradeoff is that `Format` shadows `time.Time.Format` — callers who need Go's reference-time formatting can access it via `t.Time.Format(layout)`.
+This means `time2.T` satisfies any interface that accepts `time.Time` methods and requires no conversion when passing values to standard library functions. The tradeoff is that `Format` shadows `time.Time.Format`, callers who need Go's reference-time formatting can access it via `t.Time.Format(layout)`.
 
 **No external dependencies.**
 The module graph is exactly one node. There is nothing to audit, nothing to update, nothing that can introduce a vulnerability through a transitive dependency.
